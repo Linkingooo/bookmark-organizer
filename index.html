@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>书签管理器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="logo">📚 书签管理器</div>
+      <input id="search-input" type="text" placeholder="🔍 搜索所有书签..." autocomplete="off" spellcheck="false">
+      <div class="topbar-btns">
+        <button id="btn-new-folder" title="新建文件夹">📁 新建文件夹</button>
+        <button id="btn-sort" title="点击切换排序方式">↕ 按名称排序</button>
+        <button id="btn-dupes" title="查找重复书签">🔍 查找重复</button>
+        <button id="btn-auto" class="btn-accent" title="AI 自动分类">✨ 自动分类</button>
+      </div>
+    </header>
+
+    <!-- 主体 -->
+    <div class="workspace">
+      <!-- 左侧文件夹树 -->
+      <aside id="sidebar">
+        <div class="sidebar-label">文件夹</div>
+        <div id="folder-tree"></div>
+      </aside>
+
+      <!-- 右侧内容区 -->
+      <main id="main-content">
+        <div id="breadcrumb"></div>
+        <div id="item-count" class="item-count"></div>
+        <div id="bookmark-grid"></div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- 右键菜单 -->
+  <div id="ctx-menu">
+    <div class="ctx-item" data-action="open">🔗 在新标签页打开</div>
+    <div class="ctx-item" data-action="rename">✏️ 重命名</div>
+    <div class="ctx-item danger" data-action="delete">🗑️ 删除</div>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div id="modal-overlay" class="hidden">
+    <div class="modal">
+      <div class="modal-title" id="modal-title"></div>
+      <input id="modal-input" type="text">
+      <div class="modal-actions">
+        <button id="modal-cancel">取消</button>
+        <button id="modal-ok" class="modal-ok-btn">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重复书签面板 -->
+  <div id="dupes-overlay" class="hidden">
+    <div class="dupes-panel">
+      <div class="dupes-header">
+        <h2>🔍 重复书签</h2>
+        <button id="dupes-close">✕</button>
+      </div>
+      <div id="dupes-content"></div>
+    </div>
+  </div>
+
+  <!-- 自动分类面板 -->
+  <div id="auto-overlay" class="hidden">
+    <div class="auto-panel">
+
+      <!-- 确认页 -->
+      <div id="auto-confirm">
+        <div class="auto-title">✨ 自动分类</div>
+        <p class="auto-desc">将按照以下结构重新整理全部书签，重复项自动去除：</p>
+        <div class="auto-folders">
+          <div class="af">📁 常用</div>
+          <div class="af">📁 图形渲染 <span class="subs">PBR / 卡通渲染 / 光线追踪 / 图形学基础 / 毛发渲染 / 体积云 / 软渲染器 / GPU架构 / 程序化纹理 / VFX / 性能优化 / URP管线 / 角色渲染 / 几何与植被 / 贴图资源 / 工具与插件 / 博客与教程</span></div>
+          <div class="af">📁 Unity开发</div>
+          <div class="af">📁 虚幻引擎 <span class="subs">渲染 / 开发基础 / Slate与UI / 插件开发</span></div>
+          <div class="af">📁 3D工具 <span class="subs">Blender / Maya / 其他工具 / 贴图资源</span></div>
+          <div class="af">📁 毕业设计</div>
+          <div class="af">📁 求职资源 <span class="subs">面经 / 岗位信息 / 学校申请</span></div>
+          <div class="af">📁 算法刷题</div>
+          <div class="af">📁 生活娱乐 <span class="subs">旅游 / 音乐</span></div>
+          <div class="af">📁 游戏设计</div>
+          <div class="af">📁 编程工具</div>
+          <div class="af">📁 工作相关</div>
+          <div class="af">📁 工具</div>
+          <div class="af">📁 待整理 <span class="subs">未识别的书签</span></div>
+        </div>
+        <div class="auto-warn">⚠️ 此操作会重新整理所有书签，无法撤销（请确保已有备份）</div>
+        <div class="auto-actions">
+          <button id="auto-cancel">取消</button>
+          <button id="auto-go" class="btn-accent">开始整理</button>
+        </div>
+      </div>
+
+      <!-- 进度页 -->
+      <div id="auto-progress" class="hidden">
+        <div class="auto-title">⚙️ 整理中…</div>
+        <div class="progress-track"><div class="progress-fill" id="a-prog"></div></div>
+        <div class="progress-label" id="a-label">准备中...</div>
+        <div class="log-box" id="a-log"></div>
+      </div>
+
+      <!-- 完成页 -->
+      <div id="auto-done" class="hidden">
+        <div class="auto-title">✅ 整理完成</div>
+        <div id="auto-stats"></div>
+        <div class="auto-actions">
+          <button id="auto-finish" class="btn-accent">关闭并刷新</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

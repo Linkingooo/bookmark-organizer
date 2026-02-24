@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "书签整理器",
+  "version": "2.0",
+  "description": "一键整理 Chrome 书签，自动分类，同步到所有设备",
+  "permissions": ["bookmarks", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开书签整理器"
+  }
+}
